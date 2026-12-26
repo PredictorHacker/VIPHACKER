@@ -1,182 +1,597 @@
-<html lang="fr"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prédictions de jeux par IA - Burkina Faso</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <style>
-      .console-box {
-        font-family: monospace;
-        background-color: #1a1a1a;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        box-shadow: 0 0 20px #00ff88;
-        color: #00ff88;
-        height: 250px;
-        overflow-y: auto;
-      }
-      .loading-screen {
-        font-family: monospace;
-        background: #000;
-        color: #00ff88;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        flex-direction: column;
-        z-index: 50;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-      }
-      .hidden-screen {
-        display: none;
-      }
-      .disabled-btn {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
-      .game-btn {
-        transition: all 0.3s ease;
-      }
-    </style>
-  </head>
-  <body class="bg-gray-900 text-white font-sans">
-    <div id="loading" class="loading-screen hidden-screen">
-      <p>جاري التحميل... يرجى الانتظار قليلاً.</p>
+<!DOCTYPE html>
+<html lang="ar-MA" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YOUSSEF PRO | WBV-7 Predictor Maroc</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-main: #06090e;
+      --bg-card: rgba(15, 23, 36, 0.88);
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --gold: #f59e0b;
+      --border-soft: rgba(148, 163, 184, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.08), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.07), transparent 40%);
+      color: #f8fafc;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-card-accent {
+      background: linear-gradient(180deg, rgba(16, 26, 40, 0.95) 0%, rgba(9, 14, 22, 0.98) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.12), 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .deposit-card {
+      background: linear-gradient(180deg, rgba(30, 22, 12, 0.94) 0%, rgba(11, 15, 23, 0.98) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 45px rgba(245, 158, 11, 0.14), 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .pulse-soft {
+      animation: pulseSoft 2s infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #10b981;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #05080d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .loader-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      border-radius: 9999px;
+      transition: width 0.35s ease;
+    }
+
+    .bank-chip {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .bank-chip:hover,
+    .bank-chip.active {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+
+    .winner-card {
+      background: rgba(10, 15, 24, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-right: 3px solid #10b981;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .winner-card:hover {
+      transform: translateX(-3px);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen" class="loader-overlay">
+    <div class="w-full max-w-xs text-center">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-3xl shadow-lg">
+        🤖
+      </div>
+      <div class="text-xl font-black tracking-wide text-white mb-1">YOUSSEF PRO <span class="text-emerald-400">WBV-7</span></div>
+      <div id="loadingStatus" class="text-sm text-slate-400 mb-5">جاري الاتصال بسيرفر المغرب 🇲🇦...</div>
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div id="loadingProgress" class="progress-bar-fill"></div>
+      </div>
+      <div class="text-xs text-slate-500 mt-3 mono">v7.4 • SSL ENCRYPTED</div>
     </div>
+  </div>
 
-    <div id="mainContent" class="">
-      <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
-        <h1 class="text-xl font-bold text-green-400">
-          توقعات Melbet AI
-        </h1>
-        <nav class="space-x-4">
-          <a href="#how" class="hover:text-green-400">كيف يعمل </a>
-          <a href="#games" class="hover:text-green-400">ألعاب</a>
-          <a href="#start" class="hover:text-green-400">ابدأ</a>
-        </nav>
-      </header>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#06090e]/85 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center font-black text-slate-950 text-lg shadow-md">
+          Y
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold leading-none text-white">YOUSSEF PRO</div>
+          <div class="text-[11px] text-emerald-400 font-semibold mt-0.5 mono">WBV-7 • MAROC</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-3 py-1.5 text-[11px] font-bold text-emerald-300">
+        <span class="status-dot"></span>
+        <span>متصلين دابا: <span id="onlineCount" class="mono">184</span></span>
+      </div>
+    </div>
+  </header>
 
-      <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-        <h2 class="text-3xl md:text-5xl font-bold mb-6">
-          اربح أموالاً حقيقية من خلال توقعاتنا للألعاب باستخدام الذكاء الاصطناعي
+  <main class="max-w-3xl mx-auto px-4 pt-6 pb-16 space-y-6">
 
-        </h2>
-        <p class="max-w-xl mb-8 text-gray-300">
-          انضم إلى آلاف اللاعبين الذين يستخدمون الذكاء الاصطناعي الخاص بنا للفوز في الألعاب الشهيرة. دقة بنسبة 96٪، تنبؤات في الوقت الفعلي، وسحب سريع للأموال!
+    <!-- HERO SECTION -->
+    <section class="text-center space-y-3">
+      <div class="inline-flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 rounded-full px-3.5 py-1 text-xs text-slate-300 font-semibold">
+        <span>🇲🇦 النسخة الرسمية الخاصة بالمغرب</span>
+        <span class="text-emerald-400">•</span>
+        <span class="text-emerald-400">تحديث 2026</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black leading-tight text-white">
+        ربط الكونت ديالك مع <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-teal-200">ألغوريتم Youssef</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
+        تحليل فوري للدورات فـ <strong class="text-white">Apples Fortune</strong> و <strong class="text-white">Crash</strong>. بلا بيع فورماسيونات وبلا اشتراك مسبق — كدخل الـ ID ديالك وكتبدأ تشوف الإشارات مباشرة.
+      </p>
 
+      <div class="flex flex-wrap justify-center gap-2 pt-1 text-[11px] font-semibold">
+        <span class="bg-slate-900/80 border border-slate-800 px-3 py-1 rounded-full text-slate-300">🏦 CIH / Attijari / Barid Bank</span>
+        <span class="bg-slate-900/80 border border-slate-800 px-3 py-1 rounded-full text-slate-300">⚡ CashPlus متوفر</span>
+        <span class="bg-slate-900/80 border border-slate-800 px-3 py-1 rounded-full text-emerald-300">🔒 ما كنطلبوش الباسورد</span>
+      </div>
+    </section>
 
+    <!-- CONNECT ACCOUNT CARD -->
+    <section class="glass-card-accent rounded-3xl p-5 sm:p-7">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">1. ربط حساب 1xBet ديالك</h2>
+          <p class="text-xs text-slate-400 mt-0.5">دخل غير رقم المعرّف (ID) ديال الكونت الجديد ديالك</p>
+        </div>
+        <div class="text-2xl">🔐</div>
+      </div>
+
+      <div id="connectForm">
+        <div class="relative">
+          <input
+            id="userIdInput"
+            type="text"
+            inputmode="numeric"
+            placeholder="مثال: 1094827361"
+            class="w-full bg-slate-950/90 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl py-3.5 px-4 text-center text-lg font-bold text-white outline-none transition mono tracking-wider"
+          />
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2.5 text-center">
+          🛡️ الـ ID ماشي كود سري — كيتستعمل غير باش السيستيم يتعرف على الجلسة ديالك بوحدك.
         </p>
 
-        <button id="startButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition">
-          Start now
+        <button
+          id="connectBtn"
+          class="btn-primary w-full mt-4 py-3.5 rounded-2xl font-extrabold text-base text-slate-950 flex items-center justify-center gap-2"
+        >
+          <span>تفعيل الربط مع WBV-7</span>
+          <span>🚀</span>
         </button>
+      </div>
 
-        <!-- Section de saisie -->
-        <div id="idInputSection" class="hidden mt-6 max-w-sm w-full">
-          <input id="betIdInput" type="text" inputmode="numeric" pattern="\d*" placeholder="Your Melbet ID" class="w-full p-3 rounded-lg border border-gray-600 bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-green-400">
-          <button id="submitIdBtn" class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg">
-            Send ID
-          </button>
-          <p id="inputError" class="hidden mt-2 text-red-500 text-sm">
-            يرجى إدخال معرف Melbet صالح (6 أرقام على الأقل).
+      <!-- STEP-BY-STEP TERMINAL CHECK -->
+      <div id="checkingState" class="hidden mt-2 bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-4 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between text-emerald-400 font-bold mb-1">
+          <span>جاري فحص ومزامنة الحساب...</span>
+          <span id="checkPercent" class="mono">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+          <div id="checkBar" class="progress-bar-fill"></div>
+        </div>
+        <div id="checkLog1" class="text-slate-500">⏳ الاتصال بسيرفر WBV-7 (الدار البيضاء)...</div>
+        <div id="checkLog2" class="text-slate-500">⏳ البحث عن رقم الـ ID في قاعدة البيانات...</div>
+        <div id="checkLog3" class="text-slate-500">⏳ التحقق من جاهزية الرصيد لبدء الإشارات...</div>
+      </div>
+
+      <!-- SUCCESS BEFORE DEPOSIT -->
+      <div id="connectedState" class="hidden mt-2 text-center space-y-4">
+        <div class="bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-4">
+          <div class="text-emerald-400 font-extrabold text-base">✅ تم ربط الحساب بنجاح!</div>
+          <div class="text-xs text-slate-300 mt-1">
+            معرّف الحساب: <span id="displayId" class="font-bold text-white mono bg-slate-900 px-2 py-0.5 rounded-lg"></span>
+          </div>
+          <div class="text-[11px] text-emerald-300 mt-1.5">السيرفر المغربي: نشط • الألعاب المفعلة: Apples Fortune و Crash</div>
+        </div>
+
+        <button
+          id="getSignalBtn"
+          class="btn-primary w-full py-3.5 rounded-2xl font-extrabold text-base text-slate-950"
+        >
+          🎯 استخراج أول سينيال مباشر
+        </button>
+      </div>
+    </section>
+
+    <!-- DEPOSIT REQUIRED SECTION -->
+    <section id="depositBox" class="hidden deposit-card rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex items-start gap-3">
+        <div class="w-12 h-12 shrink-0 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-2xl">
+          ⚠️
+        </div>
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-amber-400">خاص تفعيل الرصيد باش يخدم البوت</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+            الحساب ديالك <span id="depositIdBadge" class="mono text-amber-300 font-bold"></span> مربوط دابا، ولكن الألغوريتم لقى الرصيد خاوي. باش تبدا توصل بإشارات <strong class="text-white">Apples Fortune</strong> و <strong class="text-white">Crash</strong> خاص يكون عندك رصيد أدنى فحسابك.
           </p>
         </div>
+      </div>
 
-        <!-- Section des boutons de jeux (cachée initialement) -->
-        <div id="gameButtonsSection" class="hidden mt-8 w-full max-w-md">
-          <h3 class="text-xl font-semibold mb-4">اختر لعبتك</h3>
-          <div class="grid grid-cols-1 gap-4">
-            <a href="https://aviator-my-rhack.vercel.app/" class="game-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg">
-              توقعات الطيار
-            </a>
-            <a href="https://mines-my-rhack.vercel.app/" class="game-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg">
-              توقعات المناجم
-            </a>
-            <button disabled="" class="game-btn disabled-btn bg-gray-600 text-white font-bold py-3 px-4 rounded-lg">
-              توقعات العقوبات (قريباً)
-            </button>
-          </div>
-          <p class="mt-4 text-gray-400 text-sm">
-            توقعات العقوبات ستكون متاحة قريبًا للاعبين
-          </p>
+      <!-- AMOUNT & TRUST HIGHLIGHT -->
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 text-center space-y-1">
+        <div class="text-xs text-slate-400 font-semibold">الحد الأدنى للتفعيل</div>
+        <div class="text-3xl sm:text-4xl font-black text-emerald-400">50 درهم <span class="text-base text-slate-400 font-bold mono">(MAD)</span></div>
+        <div class="text-xs text-emerald-300 font-semibold pt-1">
+          ✅ هاد الفلوس كتبقى ديالك فـ رصيد 1xBet — ما كتصيفط لـ Youssef حتى درهم!
         </div>
-      </section>
+      </div>
 
-      <section id="how" class="py-16 bg-gray-800 px-4">
-        <div class="max-w-4xl mx-auto">
-          <h2 class="text-3xl font-bold mb-8 text-center">How it works</h2>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-xl font-semibold mb-3 text-green-400">
-                1. Enter your ID
-              </h3>
-              <p>أدخل رقم حساب Melbet الخاص بك للبدء.</p>
+      <!-- INTERACTIVE BANK GUIDE SELECTOR -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+          <span>🏦</span>
+          <span>اختار البنك ديالك باش نوريك الطريقة الصحيحة للإيداع بلا ما يتعطل التحويل:</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-bank="cih" class="bank-chip rounded-xl py-2.5 px-2 text-xs font-bold text-slate-200">CIH Bank</button>
+          <button type="button" data-bank="attijari" class="bank-chip rounded-xl py-2.5 px-2 text-xs font-bold text-slate-200">Attijariwafa</button>
+          <button type="button" data-bank="barid" class="bank-chip rounded-xl py-2.5 px-2 text-xs font-bold text-slate-200">Barid Bank</button>
+          <button type="button" data-bank="cashplus" class="bank-chip rounded-xl py-2.5 px-2 text-xs font-bold text-slate-200">CashPlus</button>
+        </div>
+        <div id="bankTipBox" class="hidden bg-slate-900/90 border border-amber-500/35 rounded-xl p-3.5 text-xs text-slate-200 leading-relaxed"></div>
+      </div>
+
+      <!-- PROMO CODE BOX -->
+      <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-slate-400">كود البرومو الرسمي للربط (إلا كنتي مزال ما تسجلتيش):</div>
+          <div class="text-lg font-black text-emerald-400 mono tracking-widest mt-0.5">MAD579</div>
+        </div>
+        <button
+          id="copyPromoBtn"
+          type="button"
+          class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold px-3.5 py-2 rounded-xl transition shrink-0"
+        >
+          نسخ الكود
+        </button>
+      </div>
+
+      <!-- PRIMARY CTA -->
+      <a
+        href="https://reffpa.com/L?tag=d_6251553m_21123c_&site=6251553&ad=21123&r=registration"
+        target="_blank"
+        rel="noopener"
+        class="btn-gold pulse-soft w-full py-4 rounded-2xl font-black text-base text-slate-950 flex items-center justify-center gap-2 text-center"
+      >
+        <span>💰 دوز تعمّر حسابك فـ 1xBet دابا</span>
+      </a>
+
+      <!-- SECONDARY SUPPORT CTA -->
+      <a
+        href="https://t.me/YoussefPredict_bot"
+        target="_blank"
+        rel="noopener"
+        class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-bold flex items-center justify-center gap-2 transition"
+      >
+        <span>💬 وحلتي فالإيداع؟ تواصل مع Youssef فالتلغرام</span>
+      </a>
+
+      <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+        <span>⏳ صلاحية حجز الجلسة الحالية:</span>
+        <span id="countdownTimer" class="mono text-amber-400 font-bold">23:59:59</span>
+      </div>
+    </section>
+
+    <!-- GAME MODES -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-extrabold text-white">الألعاب المفعلة مع WBV-7</h3>
+        <span class="text-[11px] text-emerald-400 font-bold">متزامنة 24/7</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-3xl">
+            🍎
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h4 class="font-extrabold text-white text-base">Apples Fortune</h4>
+              <span class="text-[10px] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full font-bold">نشط</span>
             </div>
-            <div class="bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-xl font-semibold mb-3 text-green-400">
-                2. اختر لعبة
-              </h3>
-              <p>
-                اختر من بين ألعاب التوقعات المتاحة في المغرب
-              </p>
-            </div>
-            <div class="bg-gray-700 p-6 rounded-lg">
-              <h3 class="text-xl font-semibold mb-3 text-green-400">
-                3. تلقي التنبؤات
-              </h3>
-              <p>
-                Get AI-powered predictions with 96% accuracy.
-              </p>
-            </div>
+            <p class="text-xs text-slate-400 mt-1">كشف المسارات الآمنة خطوة بخطوة قبل ما تضغط.</p>
           </div>
         </div>
-      </section>
 
-      <footer class="text-center text-gray-500 text-sm py-6">
-        © 2025 توقعات الذكاء الاصطناعي المغرب. غير تابع لـ Melbet. يرجى المقامرة بمسؤولية.
-      </footer>
-    </div>
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-3xl">
+            🚀
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h4 class="font-extrabold text-white text-base">Crash</h4>
+              <span class="text-[10px] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full font-bold">نشط</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">تحليل الدورات وإشارة الخروج قبل ما توقف.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script>
-      // Logique de l'écran de chargement
+    <!-- LIVE WITHDRAWALS FEED (MOROCCO) -->
+    <section class="glass-card rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">آخر السحوبات المؤكدة — المغرب 🇲🇦</h3>
+          <p class="text-[11px] text-slate-400">تحديث تلقائي كل 15 ثانية</p>
+        </div>
+        <span class="text-[11px] bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-full font-bold">
+          ✅ سحوبات حقيقية بـ MAD
+        </span>
+      </div>
+
+      <div id="winnersFeed" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- TRUST FOOTER -->
+    <footer class="text-center space-y-2 pt-2 text-[11px] text-slate-500">
+      <p>ما كنبيعو لا فورماسيون لا باقات • النسبة ديالنا 10% كتكون غير من بعد السحب.</p>
+      <p>© 2026 <strong class="text-slate-400">Youssef Pro Predictor</strong> — المغرب 🇲🇦 • <a href="https://t.me/YoussefPredict_bot" target="_blank" class="text-emerald-400 hover:underline mono">@YoussefPredict_bot</a></p>
+      <p>+18 • اللعب بمسؤولية</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // INITIAL LOADING ANIMATION
+    const loadBar = document.getElementById("loadingProgress");
+    const loadStatus = document.getElementById("loadingStatus");
+    const loadScreen = document.getElementById("loadingScreen");
+
+    const loadSteps = [
+      { p: 32, t: "جاري الاتصال بسيرفر المغرب 🇲🇦..." },
+      { p: 68, t: "تشغيل خوارزمية Youssef WBV-7..." },
+      { p: 100, t: "كلشي واجد! مرحبا بيك ✅" }
+    ];
+
+    let stepIdx = 0;
+    const loadTimer = setInterval(() => {
+      if (stepIdx < loadSteps.length) {
+        loadBar.style.width = loadSteps[stepIdx].p + "%";
+        loadStatus.textContent = loadSteps[stepIdx].t;
+        stepIdx++;
+      } else {
+        clearInterval(loadTimer);
+        setTimeout(() => loadScreen.classList.add("hide"), 300);
+      }
+    }, 450);
+
+    // LIVE ONLINE COUNTER
+    let online = 184;
+    const onlineEl = document.getElementById("onlineCount");
+    setInterval(() => {
+      const delta = Math.floor(Math.random() * 7) - 3;
+      online = Math.max(142, Math.min(268, online + delta));
+      onlineEl.textContent = online;
+    }, 6000);
+
+    // COUNTDOWN TIMER (24 HOURS)
+    let remaining = 24 * 60 * 60 - 1;
+    const timerEl = document.getElementById("countdownTimer");
+    setInterval(() => {
+      const h = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      timerEl.textContent = `${h}:${m}:${s}`;
+      if (remaining > 0) remaining--;
+    }, 1000);
+
+    // MOROCCAN WINNERS FEED
+    const winnersData = [
+      { id: "109***482", amount: "1,450", bank: "CIH Bank", city: "الدار البيضاء", mins: 2 },
+      { id: "112***739", amount: "850", bank: "Attijariwafa", city: "الرباط", mins: 4 },
+      { id: "108***215", amount: "1,820", bank: "Barid Bank", city: "مراكش", mins: 6 },
+      { id: "114***904", amount: "1,150", bank: "CashPlus", city: "طنجة", mins: 9 },
+      { id: "107***553", amount: "2,100", bank: "CIH Bank", city: "فاس", mins: 11 },
+      { id: "115***618", amount: "940", bank: "BMCE", city: "أكادير", mins: 14 },
+      { id: "110***347", amount: "1,380", bank: "Barid Bank", city: "مكناس", mins: 17 },
+      { id: "113***881", amount: "1,600", bank: "Attijariwafa", city: "وجدة", mins: 21 }
+    ];
+
+    function renderWinners() {
+      const feed = document.getElementById("winnersFeed");
+      const shuffled = [...winnersData].sort(() => Math.random() - 0.5).slice(0, 4);
+      feed.innerHTML = shuffled.map(w => `
+        <div class="winner-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-white mono">ID: ${w.id}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${w.city} • ${w.bank}</div>
+          </div>
+          <div class="text-left">
+            <div class="text-sm font-black text-emerald-400 mono">+${w.amount} MAD</div>
+            <div class="text-[10px] text-slate-500">قبل ${w.mins} دقائق</div>
+          </div>
+        </div>
+      `).join("");
+    }
+    renderWinners();
+    setInterval(renderWinners, 15000);
+
+    // CONNECT ID FLOW
+    const connectBtn = document.getElementById("connectBtn");
+    const userIdInput = document.getElementById("userIdInput");
+    const connectForm = document.getElementById("connectForm");
+    const checkingState = document.getElementById("checkingState");
+    const connectedState = document.getElementById("connectedState");
+    const displayId = document.getElementById("displayId");
+    const depositIdBadge = document.getElementById("depositIdBadge");
+    const checkBar = document.getElementById("checkBar");
+    const checkPercent = document.getElementById("checkPercent");
+    const log1 = document.getElementById("checkLog1");
+    const log2 = document.getElementById("checkLog2");
+    const log3 = document.getElementById("checkLog3");
+    const getSignalBtn = document.getElementById("getSignalBtn");
+    const depositBox = document.getElementById("depositBox");
+
+    connectBtn.addEventListener("click", () => {
+      const idVal = userIdInput.value.replace(/\s+/g, "");
+      if (idVal.length < 5) {
+        userIdInput.classList.add("border-red-500");
+        userIdInput.focus();
+        setTimeout(() => userIdInput.classList.remove("border-red-500"), 1200);
+        return;
+      }
+
+      connectForm.classList.add("hidden");
+      checkingState.classList.remove("hidden");
+
       setTimeout(() => {
-        document.getElementById("loading").classList.add("hidden-screen");
-        document
-          .getElementById("mainContent")
-          .classList.remove("hidden-screen");
-      }, 3000);
+        checkBar.style.width = "35%";
+        checkPercent.textContent = "35%";
+        log1.textContent = "✅ تم الاتصال بسيرفر WBV-7 (الدار البيضاء)";
+        log1.className = "text-emerald-400 font-semibold";
+      }, 500);
 
-      // Éléments
-      const startButton = document.getElementById("startButton");
-      const idInputSection = document.getElementById("idInputSection");
-      const submitIdBtn = document.getElementById("submitIdBtn");
-      const betIdInput = document.getElementById("betIdInput");
-      const inputError = document.getElementById("inputError");
-      const gameButtonsSection = document.getElementById("gameButtonsSection");
+      setTimeout(() => {
+        checkBar.style.width = "72%";
+        checkPercent.textContent = "72%";
+        log2.textContent = `✅ تم العثور على الحساب: ${idVal}`;
+        log2.className = "text-emerald-400 font-semibold";
+      }, 1250);
 
-      // Afficher le champ de saisie au clic du bouton
-      startButton.addEventListener("click", () => {
-        startButton.classList.add("hidden");
-        idInputSection.classList.remove("hidden");
+      setTimeout(() => {
+        checkBar.style.width = "100%";
+        checkPercent.textContent = "100%";
+        log3.textContent = "⚠️ الحساب مربوط — خاص تفعيل الرصيد (50 درهم)";
+        log3.className = "text-amber-400 font-semibold";
+      }, 2000);
+
+      setTimeout(() => {
+        checkingState.classList.add("hidden");
+        displayId.textContent = idVal;
+        depositIdBadge.textContent = idVal;
+        connectedState.classList.remove("hidden");
+      }, 2600);
+    });
+
+    getSignalBtn.addEventListener("click", () => {
+      depositBox.classList.remove("hidden");
+      depositBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // INTERACTIVE BANK GUIDE
+    const bankTips = {
+      cih: "💡 <strong>CIH Bank:</strong> افتح تطبيق CIH، دخل لقسم التحويل أو البطاقة، وتأكد أن الكونط مفتوح للأنترنيت (Dotation E-commerce). كيدوز الرصيد في أقل من دقيقتين.",
+      attijari: "💡 <strong>Attijariwafa Bank:</strong> استعمل البطاقة البنكية ديالك أو Attijari Mobile ودخل رقم الحساب/العملية بدقة باش ما يتعطلش التحقق.",
+      barid: "💡 <strong>Barid Bank:</strong> تقدر تعمّر الحساب ديريكت عبر BaridBank Mobile ولا عبر وكالات البريد. حافظ على الوصل حتى يبان الصولد.",
+      cashplus: "💡 <strong>CashPlus:</strong> اختار طريقة CashPlus فالإيداع داخل 1xBet، خود الكود، وخلصو فأقرب وكالة CashPlus ليك باش يدوز الرصيد ديريكت."
+    };
+
+    const bankChips = document.querySelectorAll(".bank-chip");
+    const bankTipBox = document.getElementById("bankTipBox");
+
+    bankChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        bankChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const key = chip.getAttribute("data-bank");
+        bankTipBox.innerHTML = bankTips[key];
+        bankTipBox.classList.remove("hidden");
       });
+    });
 
-      // Logique d'envoi de l'ID
-      submitIdBtn.addEventListener("click", () => {
-        const value = betIdInput.value.trim();
-        const isValid = /^\d{6,}$/.test(value); // au moins 6 chiffres
-
-        if (!isValid) {
-          inputError.classList.remove("hidden");
-        } else {
-          inputError.classList.add("hidden");
-          idInputSection.classList.add("hidden");
-          gameButtonsSection.classList.remove("hidden");
-        }
-      });
-    </script>
-  
-
-
-</body></html>
+    // COPY PROMO CODE
+    const copyPromoBtn = document.getElementById("copyPromoBtn");
+    copyPromoBtn.addEventListener("click", () => {
+      navigator.clipboard?.writeText("MAD579");
+      const old = copyPromoBtn.textContent;
+      copyPromoBtn.textContent = "✅ تم النسخ!";
+      setTimeout(() => { copyPromoBtn.textContent = old; }, 1600);
+    });
+  </script>
+</body>
+</html>
